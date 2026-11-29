@@ -2,7 +2,7 @@
 const launch = new Date("2026-11-19T00:00:00-03:00");
 
 // ============================================
-// CONTADOR DE DIAS DESDE O LANÇAMENTO (PÁGINA INICIAL)
+// CONTADOR DE DIAS DESDE O LANÇAMENTO (HERO)
 // ============================================
 const daysSinceEl = document.getElementById("days-since");
 
@@ -112,10 +112,10 @@ setInterval(updateDaysSince, 3600000); // atualiza a cada hora
         '#vpMenu .vp-logo{font-family:"Anton",sans-serif;font-size:22px;letter-spacing:1px;color:#ff3cac;text-decoration:none;white-space:nowrap;text-shadow:0 0 14px rgba(255,60,172,.6)}',
         '#vpMenu .vp-rec{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;flex:none}',
         '#vpMenu .vp-rec:hover{background:rgba(255,255,255,.12)}',
-        '#vpMenu .vp-cc{margin:0 4px 10px;padding:10px;border-radius:14px;border:1px solid #ff3cac;background:linear-gradient(135deg,rgba(255,60,172,.3),rgba(138,63,252,.1));display:flex;gap:8px;align-items:center;overflow:hidden}',
+        '#vpMenu .vp-cc{margin:0 4px 10px;padding:12px;border-radius:14px;border:1px solid #ff3cac;background:linear-gradient(135deg,rgba(255,60,172,.3),rgba(138,63,252,.1));display:flex;gap:10px;align-items:center}',
         '#vpMenu .vp-cc .n{font-size:24px;line-height:1;min-width:30px;text-align:center;display:flex;justify-content:center;align-items:center;}',
-        '#vpMenu .vp-cc small{display:block;font-size:9px;letter-spacing:2px;color:#ff3cac;font-weight:800;margin-bottom:2px;}',
-        '#vpMenu .vp-cc b{font-size:13px;color:#fff;white-space:normal;line-height:1.2}',
+        '#vpMenu .vp-cc small{display:block;font-size:9px;letter-spacing:2px;color:#ff3cac;font-weight:800}',
+        '#vpMenu .vp-cc b{font-size:13px;color:#fff;font-variant-numeric:tabular-nums;white-space:normal;line-height:1.2}',
         '#vpMenu .vp-bs{margin:0 4px 8px}',
         '#vpMenu .vp-bs input{width:100%;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#fff;padding:0 12px;font:inherit;font-size:13px}',
         '#vpMenu .vp-bs input::placeholder{color:rgba(255,255,255,.5)}',
@@ -133,7 +133,7 @@ setInterval(updateDaysSince, 3600000); // atualiza a cada hora
         'html.vp-rec #vpMenu .vp-tx,html.vp-rec #vpMenu .vp-logo,html.vp-rec #vpMenu .vp-bs,html.vp-rec #vpMenu .vp-cc div,html.vp-rec #vpMenu .vp-nw{display:none}',
         'html.vp-rec #vpMenu .vp-hd{justify-content:center}',
         'html.vp-rec #vpMenu .vp-a{justify-content:center;padding:0}',
-        'html.vp-rec #vpMenu .vp-cc{justify-content:center;padding:8px}html.vp-rec #vpMenu .vp-cc .n{font-size:20px}',
+        'html.vp-rec #vpMenu .vp-cc{justify-content:center;padding:8px}html.vp-rec #vpMenu .vp-cc .n{font-size:24px}',
         'html.vp-rec #vpMenu .vp-sec{font-size:0;padding:8px 14px}html.vp-rec #vpMenu .vp-sec::after{content:"";display:block;height:1px;background:rgba(255,255,255,.2)}',
         'html.vp-rec #vpMenu{overflow:visible}',
         'html.vp-rec #vpMenu .vp-a:hover::after{content:attr(data-tip);position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);background:#000;color:#fff;border:1px solid #333;padding:6px 10px;border-radius:8px;font-size:12px;pointer-events:none}',
@@ -177,7 +177,8 @@ setInterval(updateDaysSince, 3600000); // atualiza a cada hora
         item('🗺️', 'Mapa', 'index.html#map', 'index.html', '#map') +
         sec('Novidades') +
         item('📰', 'Notícias', 'noticias.html', 'noticias.html', '') +
-        item('📖', 'Revistas', 'revistas.html', 'revistas.html', '') + // Aviso NOVO removido daqui
+        item('📖', 'Revistas', 'revistas.html', 'revistas.html', '') +  // <-- Tag NOVO removida
+        item('🥚', 'Easter Eggs', 'easter-eggs.html', 'easter-eggs.html', '') + // <-- Tag NOVO removida
         item('▶️', 'Trailers', 'index.html#trailers', 'index.html', '#trailers') +
         sec('Bastidores') +
         item('🎬', 'Diretor', 'diretor.html', 'diretor.html', '');
@@ -185,12 +186,10 @@ setInterval(updateDaysSince, 3600000); // atualiza a cada hora
     var menu = document.createElement('nav');
     menu.id = 'vpMenu';
     menu.setAttribute('aria-label', 'Menu principal');
-    
-    // Caixa de status com as plataformas adicionadas
     menu.innerHTML =
         '<div class="vp-hd"><a class="vp-logo" href="index.html">VICE PULSE</a>' +
         '<button class="vp-rec" id="vpRec" aria-label="Recolher ou expandir o menu" title="Recolher menu">⇔</button></div>' +
-        '<div class="vp-cc"><div class="n" id="vpDias">--</div><div><small id="vpCcPeq">STATUS</small><b id="vpCcTxt">Já disponível!</b><span style="display:block; font-size:9px; opacity:0.6; margin-top:2px; white-space:nowrap;">PS5 & XBOX SERIES X|S</span></div></div>' +
+        '<div class="vp-cc"><div class="n" id="vpDias">--</div><div><small id="vpCcPeq">STATUS</small><b id="vpCcTxt">Já disponível!</b></div></div>' +
         '<div class="vp-bs"><input type="search" id="vpBusca" placeholder="Buscar página..." aria-label="Buscar página" autocomplete="off"></div>' +
         '<div id="vpLista">' + lista + '</div>' +
         '<div class="vp-vz" id="vpVz">Nenhuma página encontrada</div>';
@@ -214,15 +213,14 @@ setInterval(updateDaysSince, 3600000); // atualiza a cada hora
 
     var links = [].slice.call(menu.querySelectorAll('.vp-a'));
 
-    // ---------- Status no menu lateral: Já Disponível ----------
+    // ---------- status no menu lateral ----------
     function atualizarDiasMenu() {
         var n = document.getElementById('vpDias');
         var txt = document.getElementById('vpCcTxt');
         
-        if (n && txt) {
-            n.textContent = '🎮';
-            txt.textContent = 'Já disponível!';
-        }
+        // Deixa o controle no quadrado e o texto fixo
+        n.textContent = '🎮';
+        txt.textContent = 'Já disponível!';
     }
     atualizarDiasMenu();
 

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easter eggs • Vice Pulse</title>
+
+    <!-- Meta tags -->
+    <meta property="og:title" content="Easter eggs de GTA VI • Vice Pulse">
+    <meta property="og:description" content="Os segredos e easter eggs já encontrados em GTA VI, com spoilers escondidos">
+    <meta name="theme-color" content="#ff3cac">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .eggs-hero {
+            min-height: 50vh;
+            height: 50vh;
+            background:
+                linear-gradient(rgba(5, 5, 16, 0.4), rgba(5, 5, 16, 0.7)),
+                url("assets/bg.jpg") center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .eggs-hero .hero-content {
+            padding: 30px 40px;
+            width: min(640px, 90vw);
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 0, 255, 0.3);
+            border-radius: 24px;
+            text-align: center;
+        }
+        .eggs-hero h1 {
+            font-size: clamp(40px, 6vw, 60px);
+            font-family: "Anton", sans-serif;
+            background: linear-gradient(90deg, #ff00ff, #ff0080);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+        .eggs-hero .subtitle { font-size: 14px; letter-spacing: 4px; opacity: 0.7; margin-top: 6px; color: #ff00ff; }
+
+        .eggs-section { padding: 50px 7% 70px; }
+        .eggs-barra { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+        .eggs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .eggs-chip {
+            font: inherit; font-size: 13px; color: #cfcfe8; background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+            padding: 9px 16px; cursor: pointer; min-height: 40px; transition: 0.25s;
+        }
+        .eggs-chip:hover, .eggs-chip.on { background: var(--pink); border-color: var(--pink); color: #fff; }
+        .eggs-ferr { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #cfcfe8; }
+        .eggs-sw { width: 46px; height: 26px; border-radius: 999px; background: rgba(255,255,255,0.2); position: relative; border: 0; cursor: pointer; }
+        .eggs-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: 0.2s; }
+        .eggs-sw.on { background: var(--pink); }
+        .eggs-sw.on::after { left: 23px; }
+
+        .eggs-prog { margin-bottom: 24px; }
+        .eggs-prog .pb { height: 10px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; margin-top: 8px; max-width: 520px; }
+        .eggs-prog .pb i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8a3ffc, var(--pink)); transition: width 0.4s; }
+
+        .eggs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; align-items: start; }
+        .egg {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 22px;
+            padding: 24px;
+            transition: 0.3s;
+        }
+        .egg:hover { border-color: rgba(255, 60, 172, 0.5); box-shadow: 0 0 30px rgba(255, 60, 160, 0.2); }
+        .egg.achei { border-color: var(--pink); box-shadow: 0 0 24px rgba(255, 60, 172, 0.3); }
+        .egg h3 { font-family: "Anton", sans-serif; font-weight: 400; font-size: 28px; letter-spacing: 1px; margin: 10px 0 6px; }
+        .egg .onde { font-size: 13px; color: #b8b8d8; margin-bottom: 10px; }
+        .egg .resumo { font-size: 15px; line-height: 1.65; opacity: 0.9; margin-bottom: 12px; }
+        .egg .tg { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; border-radius: 99px; padding: 4px 11px; margin: 0 6px 6px 0; }
+        .egg .tg.ok { background: rgba(0, 230, 118, 0.2); color: #6dffb0; }
+        .egg .tg.rel { background: rgba(255, 209, 102, 0.2); color: #ffd166; }
+        .egg .tg.nt { background: rgba(53, 216, 255, 0.2); color: #35d8ff; }
+        .egg .tg.tp { background: rgba(255, 60, 172, 0.2); color: #ff9fd4; }
+
+        .egg .detalhe { margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; line-height: 1.7; }
+        .spoil .sp { filter: blur(7px); cursor: pointer; user-select: none; transition: 0.25s; }
+        .spoil .sp.rev { filter: none; user-select: auto; }
+        .spoil .dica { font-size: 11px; color: #ff9fd4; margin-bottom: 6px; display: block; }
+        .egg .dica { display: none; }
+        .spoil .egg .dica { display: block; }
+        .egg ol { margin: 8px 0 0 18px; padding: 0; }
+        .egg ol li { margin-bottom: 6px; }
+        .egg .rec { margin-top: 10px; font-size: 13px; color: #ffd166; }
+        .egg .fontes { margin-top: 12px; font-size: 11px; opacity: 0.75; line-height: 1.7; }
+        .egg .fontes a { color: #ff9fd4; }
+        .egg .marca { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; cursor: pointer; color: #cfcfe8; }
+        .egg .marca input { width: 20px; height: 20px; accent-color: #ff3cac; }
+
+        .eggs-aviso { margin-top: 34px; max-width: 760px; font-size: 13px; line-height: 1.7; opacity: 0.8; border-left: 3px solid var(--pink); padding-left: 14px; }
+        @media (max-width: 480px) { .eggs-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <section class="hero eggs-hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>EASTER EGGS</h1>
+            <p class="subtitle">Os segredos já encontrados em GTA VI</p>
+        </div>
+    </section>
+
+    <section class="section eggs-section">
+        <div class="eggs-barra">
+            <div class="eggs-chips" id="chips"></div>
+            <div class="eggs-ferr">
+                <span>Esconder spoilers <button class="eggs-sw on" id="spb" aria-label="Esconder spoilers"></button></span>
+            </div>
+        </div>
+
+        <div class="eggs-prog">
+            <div id="prog-txt">Você encontrou 0 de 0</div>
+            <div class="pb"><i id="prog-bar"></i></div>
+        </div>
+
+        <div class="eggs-grid spoil" id="grid"></div>
+
+        <p class="eggs-aviso">
+            As informações vêm de guias e matérias publicados desde o lançamento. A Rockstar não confirmou oficialmente esses segredos,
+            e os guias às vezes divergem nos detalhes (como o local exato ou o momento do jogo em que cada um libera).
+            "Várias fontes" quer dizer que mais de um guia descreve a mesma coisa. "Relatado" quer dizer que ainda há poucas fontes.
+            Se você encontrou algo diferente, o jogo é a palavra final.
+        </p>
+    </section>
+
+    <!-- BOTÃO VOLTAR -->
+    <section class="section" style="text-align: center; padding-top: 20px; padding-bottom: 60px;">
+        <a href="index.html" class="vice-btn">⬅️ Voltar para Vice Pulse</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>VICE PULSE © 2026 • Um fan site dedicado a GTA VI</p>
+        <p style="margin-top: 8px; font-size: 12px; opacity: 0.6;">
+            Não afiliado à Rockstar Games ou Take-Two Interactive.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ============================================
+        // DADOS DOS EASTER EGGS (edite aqui para acrescentar ou corrigir)
+        // status: "varias" = várias fontes | "relatado" = poucas fontes
+        // ============================================
+        var EGGS = [
+            {
+                id: "pe-grande", titulo: "Pé-Grande (Skunk Ape)", tipo: "Lenda urbana", regiao: "Pântanos • Mariana County", status: "varias", noite: true,
+                resumo: "O Pé-Grande de Leonida é o Skunk Ape, a criatura misteriosa dos pântanos da Flórida.",
+                detalhe: "Ele aparece nos pântanos ao sul do Lago Cottonmouth (região de Gullet Marsh, perto de Hamlet). Os guias dizem que ele é visto à noite, a princípio comendo um cervo num cruzamento de estrada de terra. Existe um fio de missões secundárias do Kirk sobre a criatura, que começa com um panfleto, e um noticiário na TV da casa do Jason comenta os avistamentos.",
+                recompensa: "Uma sequência de missões secundárias e uma cena secreta",
+                fontes: [["Vandal", "https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/como-encontrar-al-bigfoot"], ["Critical Hits", "https://criticalhits.com.br/dicas/grand-theft-auto-6-como-encontrar-o-pe-grande/"], ["Game8", "https://game8.co/games/GTA-6/archives/638054"], ["Red Bull", "https://www.redbull.com/int-en/gta-6-easter-eggs"]]
+            },
+            {
+                id: "vice-city-2002", titulo: "Portal para o Vice City de 2002", tipo: "Referência clássica", regiao: "Key Lento • Hamlet", status: "varias", noite: true,
+                resumo: "Um quebra-cabeça longo leva o jogador de volta ao Vice City original, com o visual quadradinho da era do PS2.",
+                passos: [
+                    "Na torre de rádio da Badger, em Key Lento, puxe a alavanca e aperte o botão: a TV mostra o Club Malibu.",
+                    "Doze subestações de energia pelo mapa têm letras que formam \"LIFE IS PASSING ME BY\", o código clássico de Vice City. Aperte os interruptores na ordem certa.",
+                    "Uma mensagem de texto manda você para o Reator 2 da usina T.H. Power Station, a leste de Hamlet, entre 19h e 6h no jogo.",
+                    "Entre no portal: você cai no Club Malibu de 2002, em gráficos de PS2, e conversa com o Kent Paul."
+                ],
+                detalhe: "Os guias divergem em alguns pré-requisitos, então vale conferir no seu jogo.",
+                recompensa: "A camisa havaiana azul e a moto do Tommy Vercetti",
+                fontes: [["Push Square", "https://www.pushsquare.com/guides/gta-6-vice-city-easter-egg-walkthrough"], ["Video Games Chronicle", "https://www.videogameschronicle.com/guide/gta-6-vice-city-retro-easter-egg-walkthrough-rewards/"], ["LADbible", "https://www.ladbible.com/entertainment/gaming/gta-6-easter-eggs-video-game-vice-city-386411-20261124"], ["PlayStation LifeStyle", "https://www.playstationlifestyle.net/2026/11/23/gta-6-easter-egg-original-vice-city"]]
+            },
+            {
+                id: "inferno", titulo: "Os Círculos do Inferno (luta contra o Diabo)", tipo: "Terror e chefe", regiao: "Port Gellhorn", status: "varias", noite: true,
+                resumo: "Um encontro escondido, à noite, que leva o jogador a um cenário infernal e a uma luta contra o Diabo.",
+                detalhe: "Em Port Gellhorn, na casa dos \"Circles of Hell\", você enfrenta lacaios que explodem. Ao derrotar o Diabo (a barra de vida dele fica vermelha), você acorda num trono com um prêmio embaixo.",
+                recompensa: "Aumento permanente de vida, a escopeta Hellspawn Comshot 12 e um desenho de tatuagem",
+                fontes: [["Dexerto", "https://www.dexerto.com/wikis/gta-6/easter-eggs/satan-easter-egg/"], ["GamingBible", "https://www.gamingbible.com/news/gta-6-secret-hell-mission-satan-location-rewards-623661-20261123"], ["GTA Scoop", "https://gtascoop.com/guides/gta-6-satan-boss-fight/"]]
+            },
+            {
+                id: "tartarugas", titulo: "Tartarugas Ninja (esgoto verde)", tipo: "Referência pop", regiao: "East Lummox County • perto de Millport", status: "relatado", noite: false,
+                resumo: "Um bueiro com um líquido verde misterioso faz referência às Tartarugas Ninja.",
+                detalhe: "Os relatos apontam um bueiro verde nos esgotos de East Lummox County, perto de Millport e do Lago Tallaloko. Ainda há pouca informação sobre o que acontece lá, e os guias divergem em alguns pontos.",
+                recompensa: "Ainda em investigação",
+                fontes: [["VICE", "https://www.vice.com/en/article/gta-6-tmnt-easter-egg-location/"], ["Complex", "https://www.complex.com/pop-culture/a/markelibert/gta-6-teenage-mutant-ninja-turtles-easter-egg"]]
+            },
+            {
+                id: "ovni", titulo: "Abdução alienígena (OVNI)", tipo: "Mistério", regiao: "Kelly County • perto de Port Gellhorn", status: "varias", noite: true,
+                resumo: "Uma cena estranha numa estrada de terra, à noite, que termina com um OVNI.",
+                detalhe: "Numa estrada de terra a leste de Port Gellhorn, perto do Starlet Motel, há um carro vazio com os faróis piscando. Seguindo o rastro, você vê uma mulher sendo levada por um OVNI e acaba sendo levado também. Os guias divergem sobre quando isso libera (depois do capítulo 1 ou do capítulo 2).",
+                recompensa: "O troféu de bronze \"The Truth Is Out There\"",
+                fontes: [["PC Gamer", "https://www.pcgamer.com/games/grand-theft-auto-6/gta-6-alien-ufo-location/"], ["Red Bull", "https://www.redbull.com/int-en/gta-6-easter-eggs"], ["PowerPyx", "https://www.powerpyx.com/gta-6-ufo-aliens-easter-egg-location/"]]
+            },
+            {
+                id: "hotel", titulo: "O hotel assombrado (Silent Hill)", tipo: "Terror", regiao: "Crosstown • Vice City", status: "relatado", noite: false,
+                resumo: "Um hotel abandonado em Vice City que lembra a série Silent Hill.",
+                detalhe: "É o Marbelle Hotel, no sul de Crosstown. Os relatos dizem que a neblina some quando você se afasta.",
+                recompensa: "Um pequeno mistério para explorar",
+                fontes: [["GTA Scoop", "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/"]]
+            },
+            {
+                id: "dexter", titulo: "O apartamento do Dexter", tipo: "Referência pop", regiao: "Washington Island", status: "relatado", noite: false,
+                resumo: "Uma referência ao personagem Dexter Morgan, da série de TV.",
+                detalhe: "Os guias localizam o prédio do Dexter em Washington Island.",
+                recompensa: "Uma referência para visitar",
+                fontes: [["GTA Zone", "https://gta-zone.com/news/gta-6-easter-eggs/"]]
+            },
+            {
+                id: "eclipse-velozes", titulo: "O Eclipse de Velozes e Furiosos", tipo: "Referência pop", regiao: "Vice Dale • Vespucci Island", status: "varias", noite: false,
+                resumo: "O carro icônico do Brian O'Conner (Paul Walker) no primeiro filme de Velozes e Furiosos está escondido em uma garagem em Vice City.",
+                detalhe: "O veículo aparece no jogo como <strong>Maibatsu '97 Penumbra FF</strong> e é uma réplica fiel do Mitsubishi Eclipse verde do filme de 2001. Ele fica na garagem de uma vila em Vespucci Island (a ilha do meio das Rialto Islands). A placa é personalizada com os dizeres <strong>'HAD YOU'</strong>, uma referência à famosa fala de Brian: 'Cara, eu quase te peguei' (Dude, I almost had you).",
+                passos: [
+                    "Vá até Vespucci Island, a ilha central das Rialto Islands, entre Vice City e Vice Beach.",
+                    "Procure uma vila moderna com cercas altas. A garagem fica nos fundos.",
+                    "Entre na garagem (pode ser necessário arrombar a porta). O carro estará lá.",
+                    "Quebre o vidro para entrar e faça a ligação direta usando os analógicos (L3/R3).",
+                    "Cuidado: o alarme vai disparar. Fuja rápido e registre o carro em um Pay 'n' Spray.",
+                    "Bônus: Abra o porta-malas e uma cobra vai saltar, uma referência a Toy Story ('Tem uma cobra na minha bota!')."
+                ],
+                recompensa: "O carro para guardar na garagem + Troféu/Conquista",
+                fontes: [["Eurogamer", "https://www.eurogamer.net/gta-6-mitsubishi-eclipse-location"], ["IGN", "https://in.ign.com/grand-theft-auto-vi/277543/gta-6-features-fast-and-the-furious-easter-egg-honoring-late-star-paul-walker"], ["Critical Hits", "https://criticalhits.com.br/games/gta-6-esconde-carro-de-paul-walker-e-referencia-a-toy-story/"], ["Game8", "https://game8.co/games/GTA-6/archives/639184"]]
+            },
+            {
+                id: "chapeu-arthur", titulo: "O chapéu do Arthur Morgan", tipo: "Referência RDR2", regiao: "Port Gellhorn", status: "varias", noite: false,
+                resumo: "O icônico chapéu de caubói de Arthur Morgan está à venda em um quintal em Port Gellhorn.",
+                detalhe: "No jogo, o item aparece como <strong>'Genuine Cowboy Hat'</strong>. Ele está apoiado em um sofá branco em uma venda de garagem a oeste da Buck's Pawn Shop, em Port Gellhorn. O detalhe do cordão de couro trançado é idêntico ao usado por Arthur em Red Dead Redemption 2. Você pode comprá-lo por volta de $35 e equipá-lo no Jason ou na Lucia.",
+                recompensa: "O chapéu para usar no guarda-roupa",
+                fontes: [["Game8", "https://game8.co/games/GTA-6/archives/639186"], ["IGN", "https://me.ign.com/en/grand-theft-auto-vi/250000/the-definitive-proof-that-gta-6-and-red-dead-redemption-share-the-same-universe"], ["Gfinity", "https://www.gfinityesports.com/article/gta-6-how-to-find-arthur-morgans-hat-red-dead-redemption-2-easter-egg"]]
+            },
+            {
+                id: "livro-flaco", titulo: "O livro que reconta o duelo com Flaco Hernández", tipo: "Referência RDR2", regiao: "Key Lento • Brian's Marina", status: "varias", noite: false,
+                resumo: "Um romance de faroeste encontrado no jogo detalha a morte de Flaco Hernández, um alvo de Arthur Morgan em RDR2.",
+                detalhe: "O livro, chamado <strong>'The Cowboy's Prayer is To Die Young'</strong>, pode ser encontrado em vários lugares, incluindo a Brian's Marina em Key Lento. Ele narra a história do caçador de recompensas Rust McCreary encontrando o corpo de Flaco Hernández na neve, no Lago Cairn, com um tiro na testa. Isso é uma referência direta à missão secundária <em>'The Noblest of Men, and a Woman'</em> de Red Dead Redemption 2, onde Arthur Morgan caça e mata Flaco. O livro também cita locais como Blackwater, New Austin e Armadillo.",
+                recompensa: "Uma leitura que conecta os universos",
+                fontes: [["IGN India", "https://in.ign.com/grand-theft-auto-vi/277546/gta-6-players-find-red-dead-redemption-lore-that-strongly-suggests-both-series-are-set-in-the-same-u"], ["Critical Hits", "https://criticalhits.com.br/games/os-5-easter-eggs-de-red-dead-redemption-em-gta-6-do-menos-ao-mais-marcante/"], ["IGN", "https://me.ign.com/en/grand-theft-auto-vi/250000/the-definitive-proof-that-gta-6-and-red-dead-redemption-share-the-same-universe"]]
+            },
+            {
+                id: "arthur-chihuahua", titulo: "Arthur Morgan em miniatura em um chihuahua", tipo: "Referência RDR2", regiao: "Waning Sands • Frontier Adventure Golf", status: "varias", noite: false,
+                resumo: "No campo de mini-golfe, um chihuahua carrega uma pequena figura de caubói que se parece com Arthur Morgan.",
+                detalhe: "No <strong>Frontier Adventure Golf</strong>, em Waning Sands, você pode encontrar um chihuahua com uma miniatura de um caubói nas costas. A roupa e o revólver da figura são uma referência clara a Arthur Morgan. Ao interagir com o cachorro, você pode adicioná-lo à sua lista de animais com o nome <strong>'Ride 'Em Chihuahua'</strong>.",
+                recompensa: "Uma interação fofa e uma referência",
+                fontes: [["Critical Hits", "https://criticalhits.com.br/games/os-5-easter-eggs-de-red-dead-redemption-em-gta-6-do-menos-ao-mais-marcante/"], ["IGN", "https://me.ign.com/en/grand-theft-auto-vi/250000/the-definitive-proof-that-gta-6-and-red-dead-redemption-share-the-same-universe"], ["VK Play", "https://vkplay.ru/media/news/v-gta-6-nashli-artura-morgana-iz-rdr-2-no-est-nyuans/"]]
+            },
+            {
+                id: "placas-new-austin", titulo: "Placas de New Austin", tipo: "Referência RDR2", regiao: "Leonida (trânsito em geral)", status: "varias", noite: false,
+                resumo: "Alguns veículos em Leonida exibem placas do estado fictício de New Austin, do universo Red Dead.",
+                detalhe: "Enquanto explora Leonida, preste atenção nas placas dos carros. Algumas delas trazem o nome de <strong>New Austin</strong>, o território de faroeste que apareceu em Red Dead Redemption e Red Dead Redemption 2. É uma conexão sutil que sugere que os dois jogos compartilham o mesmo universo.",
+                recompensa: "Um detalhe para observar",
+                fontes: [["Critical Hits", "https://criticalhits.com.br/games/os-5-easter-eggs-de-red-dead-redemption-em-gta-6-do-menos-ao-mais-marcante/"], ["IGN India", "https://in.ign.com/grand-theft-auto-vi/277546/gta-6-players-find-red-dead-redemption-lore-that-strongly-suggests-both-series-are-set-in-the-same-u"]]
+            },
+            {
+                id: "notas-presidentes", titulo: "Presidentes de RDR2 nas notas de dinheiro", tipo: "Referência RDR2", regiao: "Leonida (dinheiro)", status: "varias", noite: false,
+                resumo: "As cédulas de dinheiro em GTA VI mostram os retratos de presidentes fictícios do universo de Red Dead.",
+                detalhe: "Se você der zoom nas notas de dinheiro, poderá ver os rostos de <strong>Thaddeus Waxman</strong> e do <strong>Presidente Hardin</strong>, figuras políticas que fazem parte da história de Red Dead Redemption 2. É mais uma prova de que o passado do Velho Oeste é o mesmo do mundo moderno de GTA.",
+                recompensa: "Uma conexão histórica",
+                fontes: [["Critical Hits", "https://criticalhits.com.br/games/os-5-easter-eggs-de-red-dead-redemption-em-gta-6-do-menos-ao-mais-marcante/"], ["Game8", "https://game8.co/articles/latest/gta-6-hidden-red-dead-easter-eggs-all-but-confirm-rockstars-shared-universe-theory"]]
+            }
+        ];
+
+        var spoilOn = true, filtro = "Todos", achei = {};
+        try { achei = JSON.parse(localStorage.getItem("eggsAchei") || "{}"); } catch (e) {}
+
+        function salvar() { try { localStorage.setItem("eggsAchei", JSON.stringify(achei)); } catch (e) {} }
+        function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+        function sp(t) { return '<span class="sp" onclick="this.classList.toggle(\'rev\')">' + t + "</span>"; }
+
+        function regioes() {
+            var tipos = ["Todos"];
+            EGGS.forEach(function (e) { if (tipos.indexOf(e.tipo) === -1) tipos.push(e.tipo); });
+            return tipos;
+        }
+
+        function desenhar() {
+            document.getElementById("chips").innerHTML = regioes().map(function (t) {
+                return '<button class="eggs-chip' + (t === filtro ? " on" : "") + '" onclick="filtro=\'' + t + '\';desenhar()">' + t + "</button>";
+            }).join("");
+
+            var lista = EGGS.filter(function (e) { return filtro === "Todos" || e.tipo === filtro; });
+            document.getElementById("grid").className = "eggs-grid" + (spoilOn ? " spoil" : "");
+            document.getElementById("grid").innerHTML = lista.map(function (e) {
+                var passos = e.passos ? '<ol>' + e.passos.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ol>" : "";
+                return '<article class="egg' + (achei[e.id] ? " achei" : "") + '">' +
+                    '<span class="tg ' + (e.status === "varias" ? "ok" : "rel") + '">' + (e.status === "varias" ? "VÁRIAS FONTES" : "RELATADO") + "</span>" +
+                    '<span class="tg tp">' + esc(e.tipo.toUpperCase()) + "</span>" +
+                    (e.noite ? '<span class="tg nt">🌙 À NOITE</span>' : "") +
+                    "<h3>" + esc(e.titulo) + "</h3>" +
+                    '<div class="onde">📍 ' + esc(e.regiao) + "</div>" +
+                    '<p class="resumo">' + esc(e.resumo) + "</p>" +
+                    '<div class="detalhe"><span class="dica">⚠️ Spoiler: toque para revelar</span>' +
+                    sp(esc(e.detalhe) + passos) + "</div>" +
+                    '<div class="rec">🎁 ' + sp(esc(e.recompensa)) + "</div>" +
+                    '<div class="fontes">Fontes: ' + e.fontes.map(function (f) { return '<a href="' + f[1] + '" target="_blank" rel="noopener noreferrer">' + esc(f[0]) + "</a>"; }).join(" • ") + "</div>" +
+                    '<label class="marca"><input type="checkbox" ' + (achei[e.id] ? "checked" : "") + ' onchange="marcar(\'' + e.id + '\', this.checked)"> Já encontrei este</label>' +
+                    "</article>";
+            }).join("");
+
+            var n = EGGS.filter(function (e) { return achei[e.id]; }).length;
+            document.getElementById("prog-txt").textContent = "Você encontrou " + n + " de " + EGGS.length;
+            document.getElementById("prog-bar").style.width = (n / EGGS.length * 100) + "%";
+        }
+
+        function marcar(id, v) { achei[id] = v; salvar(); desenhar(); }
+        document.getElementById("spb").onclick = function () { spoilOn = !spoilOn; this.classList.toggle("on", spoilOn); desenhar(); };
+        desenhar();
+    </script>
+</body>
+
+</html>

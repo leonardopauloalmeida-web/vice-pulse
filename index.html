@@ -31,6 +31,30 @@
 
     <!-- Favicon -->
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+
+    <!-- CSS ADICIONAL PARA O SELO DE GOTY -->
+    <style>
+        .goty-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #000;
+            font-weight: 900;
+            font-size: 14px;
+            padding: 8px 24px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            border: 2px solid #fff3b0;
+            animation: brilhoGoty 2s ease-in-out infinite;
+        }
+
+        @keyframes brilhoGoty {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 140, 0, 0.4); }
+        }
+    </style>
 </head>
 
 <body>
@@ -56,8 +80,6 @@
             <a href="personagens.html">Personagens</a>
             <a href="vice-city.html">GTA Vice City</a>
             <a href="noticias.html">Notícias</a>
-            <a href="revistas.html">Revistas</a>
-            <a href="easter-eggs.html">Easter Eggs</a>
             <a href="diretor.html">Diretor</a>
             <a href="#trailers">Trailers</a>
             <a href="#map">Mapa</a>
@@ -68,6 +90,10 @@
     <section class="hero" data-titulo="Início">
         <div class="overlay"></div>
         <div class="hero-content">
+            
+            <!-- SELO DE JOGO DO ANO -->
+            <div class="goty-badge">🏆 Jogo do Ano 2026</div>
+            
             <h1>GTA VI</h1>
             <p class="subtitle">VICE CITY • AGORA DISPONÍVEL</p>
             
@@ -91,38 +117,56 @@
         <h2>Últimas Notícias</h2>
         <div class="cards rv">
 
-            <!-- NOTÍCIA NOVA 1 - VENDAS BILIONÁRIAS -->
+            <!-- NOTÍCIA 1 - THE GAME AWARDS 2026 (RESUMO) -->
+            <article class="card">
+                <div class="content" style="padding-top: 30px;">
+                    <span class="tag" style="background: linear-gradient(90deg, #ffd166, #f39c12);">THE GAME AWARDS 2026</span>
+                    <h3>GTA VI domina o TGA 2026: 8 prêmios, incluindo Jogo do Ano e Melhor Direção</h3>
+                    <p>O jogo da Rockstar fez história na premiação ao levar <strong>8 troféus</strong> de 9 indicações. Além do cobiçado <strong>GOTY (Jogo do Ano)</strong>, o título venceu em categorias como <strong>Melhor Direção</strong> (Rob Nelson) e <strong>Melhor Atuação</strong> (Manni L. Perez como Lucia).</p>
+                    <p style="margin-top: 10px; font-size: 13px; color: var(--cyan);">
+                        🏆 Com os dois prêmios de "Jogo Mais Esperado" (2024 e 2025), GTA VI se tornou o jogo mais premiado da história do TGA, com 10 vitórias no total.
+                    </p>
+                </div>
+            </article>
+
+            <!-- NOTÍCIA 2 - LISTA COMPLETA DE PRÊMIOS DO TGA -->
+            <article class="card">
+                <div class="content" style="padding-top: 30px;">
+                    <span class="tag" style="background: linear-gradient(90deg, #ffd166, #f39c12);">PRÊMIOS DO TGA</span>
+                    <h3>Confira a lista completa dos 8 prêmios que GTA VI ganhou no The Game Awards</h3>
+                    <ul class="noticia-lista" style="margin-top: 10px; font-size: 13px;">
+                        <li><strong>Jogo do Ano (GOTY)</strong></li>
+                        <li><strong>Melhor Direção</strong> (Rob Nelson)</li>
+                        <li><strong>Melhor Narrativa</strong></li>
+                        <li><strong>Melhor Direção de Arte</strong></li>
+                        <li><strong>Melhor Trilha Sonora</strong></li>
+                        <li><strong>Melhor Design de Áudio</strong></li>
+                        <li><strong>Melhor Atuação</strong> (Manni L. Perez como Lucia)</li>
+                        <li><strong>Melhor Jogo de Ação/Aventura</strong></li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- NOTÍCIA 3 - VENDAS BILIONÁRIAS -->
             <article class="card">
                 <div class="content" style="padding-top: 30px;">
                     <span class="tag" style="background: linear-gradient(90deg, #fdcb6e, #e17055);">RECORDE DE VENDAS</span>
                     <h3>GTA VI fatura US$ 3,79 bilhões em 24h e se torna o maior lançamento da história</h3>
-                    <p>O jogo arrecadou impressionantes <strong>US$ 3,79 bilhões</strong> nas primeiras 24 horas, superando a bilheteria de "Vingadores: Ultimato" e quase quintuplicando o recorde anterior de GTA V (US$ 800 milhões) .</p>
+                    <p>O jogo arrecadou impressionantes <strong>US$ 3,79 bilhões</strong> nas primeiras 24 horas, superando a bilheteria de "Vingadores: Ultimato" e quase quintuplicando o recorde anterior de GTA V (US$ 800 milhões).</p>
                     <p style="margin-top: 10px; font-size: 13px; color: var(--cyan);">
-                        🛒 Foram <strong>32,5 milhões de unidades</strong> vendidas antes mesmo do lançamento oficial, segundo a Rockstar .
+                        🛒 Foram <strong>32,5 milhões de unidades</strong> vendidas antes mesmo do lançamento oficial, segundo a Rockstar.
                     </p>
                 </div>
             </article>
 
-            <!-- NOTÍCIA NOVA 2 - NOTA HISTÓRICA -->
+            <!-- NOTÍCIA 4 - NOTA HISTÓRICA -->
             <article class="card">
                 <div class="content" style="padding-top: 30px;">
                     <span class="tag" style="background: linear-gradient(90deg, #74b9ff, #0984e3);">AVALIAÇÃO HISTÓRICA</span>
                     <h3>GTA VI alcança nota 99 no Metacritic e é aclamado como o melhor jogo do século</h3>
-                    <p>Com uma média de <strong>99/100</strong>, GTA VI se tornou o jogo mais bem avaliado do século XXI, recebendo notas máximas ou próximas disso de praticamente toda a crítica especializada mundial .</p>
+                    <p>Com uma média de <strong>99/100</strong>, GTA VI se tornou o jogo mais bem avaliado do século XXI, recebendo notas máximas ou próximas disso de praticamente toda a crítica especializada mundial.</p>
                     <p style="margin-top: 10px; font-size: 13px; color: var(--cyan);">
                         ⭐ A Rockstar conseguiu unir a liberdade de GTA com a profundidade emocional de Red Dead Redemption 2, segundo as análises.
-                    </p>
-                </div>
-            </article>
-
-            <!-- NOTÍCIA NOVA 3 - O FUTURO DO JOGO -->
-            <article class="card">
-                <div class="content" style="padding-top: 30px;">
-                    <span class="tag" style="background: linear-gradient(90deg, #a29bfe, #6c5ce7);">O FUTURO DO JOGO</span>
-                    <h3>Twitch prevê "boom" ainda maior com o lançamento do modo online em 2027</h3>
-                    <p>O CEO da Twitch, Dan Clancy, afirmou que o lançamento de GTA VI foi gigantesco, mas o verdadeiro "boom" de audiência deve acontecer quando a Rockstar lançar o multiplayer (GTA Online 2), esperado para <strong>2027</strong> .</p>
-                    <p style="margin-top: 10px; font-size: 13px; color: var(--cyan);">
-                        🌐 A expectativa é que o modo online mantenha a comunidade ativa por muitos anos, assim como aconteceu com GTA V.
                     </p>
                 </div>
             </article>
@@ -200,7 +244,7 @@
                 <a href="diretor.html" class="vice-btn">Ver a linha do tempo →</a>
             </div>
             <div class="portal-imgs rv">
-                <a href="diretor.html"><img src="assets/rob-nelson.webp" alt="Rob Nelson - Diretor de GTA VI" loading="lazy"></a>
+                <a href="diretor.html"><img src="assets/rob-nelson.jpeg" alt="Rob Nelson - Diretor de GTA VI" loading="lazy"></a>
             </div>
         </div>
     </section>
